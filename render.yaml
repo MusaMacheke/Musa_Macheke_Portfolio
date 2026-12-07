@@ -2,8 +2,9 @@ services:
   - type: web
     runtime: static
     name: musa-macheke-portfolio
+    rootDir: resume-project-demos
     buildCommand: npm ci && npm run build
-    staticPublishPath: build
+    staticPublishPath: dist
     routes:
       - type: rewrite
         source: /*
