@@ -1,5 +1,8 @@
 # Musa Macheke — Resume project demos
 
+**Live portfolio:** https://musamacheke.github.io/Musa_Macheke_Portfolio/
+
+
 This folder contains the React portfolio and five interactive, sample-data demonstrations inspired by the selected project experience in Musa Macheke's resume. They are original demonstrations created for this portfolio. They do not contain employer source code, connect to financial services, or call live model providers.
 
 ## Run locally
