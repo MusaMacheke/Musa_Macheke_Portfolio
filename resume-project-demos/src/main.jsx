@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
-import { GH, cases, repositories, experiences, skillGroups, softSkills, education, certifications, languages } from './content.js';
+import { GH, cases, experiences, skillGroups, softSkills, education, certifications, languages } from './content.js';
 function Arrow({ diagonal = false }) { return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>; }
 function GithubMark() { return <svg aria-hidden="true" viewBox="0 0 24 24" className="github-icon" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.16 1.74 1.16 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.52-2.51-.28-5.15-1.26-5.15-5.6 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.35-2.64 5.31-5.16 5.59.41.35.77 1.04.77 2.1v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>; }
 
@@ -30,9 +30,6 @@ function ProjectDemo({ project, onClose }) {
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [activeDemo, setActiveDemo] = React.useState(null);
-  const [repoFilter, setRepoFilter] = React.useState('All');
-  const filters = ['All', 'TypeScript', 'Dart'];
-  const shownRepos = repositories.filter((repo) => repoFilter === 'All' || repo.tech.includes(repoFilter));
 
   return <>
     <header className="site-header">
@@ -110,37 +107,28 @@ function App() {
         </article>)}</div>
       </section>
 
-      <section className="repositories-section">
-        <div className="wrap"><div className="section-index"><span>04 / PUBLIC CODE</span><span>LINKED TO THE ORIGINAL REPOSITORIES</span></div>
-          <div className="section-title-row"><div><p className="eyebrow">GITHUB PROJECTS</p><h2>Real repos.<br/><em>Open to explore.</em></h2></div><a className="all-repos-link" href={GH+'?tab=repositories'} target="_blank" rel="noreferrer">Browse Musa’s GitHub ↗</a></div>
-          <div className="repo-filters" aria-label="Filter public repositories">{filters.map((filter)=><button key={filter} className={repoFilter===filter?'is-active':''} onClick={()=>setRepoFilter(filter)}>{filter==='All'?'All repositories':filter}</button>)}</div>
-          <div className="repo-grid">{shownRepos.map((repo,index)=><a className="repo-card" key={repo.name} href={repo.url} target="_blank" rel="noreferrer"><div className="repo-card-meta"><span>0{index+1} / {repo.type}</span><b>↗</b></div><h3>{repo.name}</h3><p>{repo.desc}</p><div className="chip-cloud">{repo.tech.map((tech)=><span key={tech}>{tech}</span>)}</div><div className="repo-open">OPEN REPOSITORY <span>→</span></div></a>)}</div>
-          <p className="repo-footnote">These four cards link to public repositories in my GitHub account. The five resume case studies above describe work delivered within employers and are presented here as sample-data demonstrations, not as employer-owned code.</p>
-        </div>
-      </section>
-
       <section id="skills" className="section skills-section wrap">
-        <div className="section-index"><span>05 / TOOLKIT</span><span>THE FULL SKILL INVENTORY FROM MY RESUME</span></div>
+        <div className="section-index"><span>04 / TOOLKIT</span><span>THE FULL SKILL INVENTORY FROM MY RESUME</span></div>
         <div className="section-title-row"><div><p className="eyebrow">TECHNICAL SKILLS</p><h2>Broad range.<br/><em>Useful depth.</em></h2></div><p className="section-deck">The work above shows how I apply these tools. Here’s the complete technical inventory, grouped by the part of delivery where I use it.</p></div>
         <div className="skill-groups">{skillGroups.map((group,index)=><article className="skill-group" key={group.title}><div className="skill-group-heading"><span>0{index+1}</span><h3>{group.title}</h3></div><div className="chip-cloud">{group.skills.map((skill)=><span key={skill}>{skill}</span>)}</div></article>)}</div>
       </section>
 
-      <section className="soft-skills-section"><div className="wrap"><div className="section-index"><span>06 / HOW I WORK</span><span>SOFT SKILLS, IN PRACTICE</span></div>
+      <section className="soft-skills-section"><div className="wrap"><div className="section-index"><span>05 / HOW I WORK</span><span>SOFT SKILLS, IN PRACTICE</span></div>
         <div className="section-title-row"><div><p className="eyebrow">WAYS OF WORKING</p><h2>How I help a team<br/><em>move forward.</em></h2></div><p className="section-deck">The people side of engineering is part of the craft: I bring ownership, communication and steady problem-solving into the same day-to-day work as code and cloud.</p></div>
         <div className="soft-skill-grid">{softSkills.map(([title,copy],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </div></section>
 
       <section id="education" className="section credentials-section wrap">
-        <div className="section-index"><span>07 / EDUCATION & CREDENTIALS</span><span>FOUNDATION · CONTINUOUS LEARNING</span></div>
+        <div className="section-index"><span>06 / EDUCATION & CREDENTIALS</span><span>FOUNDATION · CONTINUOUS LEARNING</span></div>
         <div className="section-title-row"><div><p className="eyebrow">EDUCATION & CERTIFICATIONS</p><h2>Learning, then<br/><em>putting it to work.</em></h2></div><p className="section-deck">Formal education gave me my systems-development foundation. Industry credentials reflect continued learning across Azure, infrastructure as code, GitHub workflows and Scrum.</p></div>
         <div className="credential-columns"><div className="education-column"><h3 className="micro-heading">EDUCATION</h3>{education.map((item,index)=><article className="education-card" key={item.title}><span>0{index+1}</span><div><p className="eyebrow">{item.period}</p><h4>{item.title}</h4><b>{item.institution}</b><p className="education-place">{item.place}</p><p>{item.detail}</p></div></article>)}</div>
           <div className="cert-column"><h3 className="micro-heading">CERTIFICATIONS</h3>{certifications.map((credential,index)=><article className="cert-card" key={credential.name}><span className="cert-medal">✳</span><div><small>CREDENTIAL 0{index+1} · {credential.code}</small><h4>{credential.name}</h4><p className="cert-detail">{credential.detail}</p></div><span className="cert-arrow" aria-hidden="true">↗</span></article>)}<p className="credential-note">The resume lists these credentials without award dates or credential IDs, so none are inferred here.</p></div></div>
       </section>
 
-      <section className="personal-section"><div className="wrap personal-grid"><div><div className="section-index"><span>08 / ADDITIONAL INFORMATION</span><span>BASED IN JOHANNESBURG</span></div><p className="eyebrow">PRACTICAL DETAILS</p><h2>Ready for the<br/><em>next problem.</em></h2><p className="personal-copy">Available immediately. South African citizen. Open to on-site opportunities in Sandton, Johannesburg or Menlyn, as well as hybrid or remote work. I hold a Code C1 driver’s licence and have my own reliable vehicle. References are available on request.</p></div>
+      <section className="personal-section"><div className="wrap personal-grid"><div><div className="section-index"><span>07 / ADDITIONAL INFORMATION</span><span>BASED IN JOHANNESBURG</span></div><p className="eyebrow">PRACTICAL DETAILS</p><h2>Ready for the<br/><em>next problem.</em></h2><p className="personal-copy">Available immediately. South African citizen. Open to on-site opportunities in Sandton, Johannesburg or Menlyn, as well as hybrid or remote work. I hold a Code C1 driver’s licence and have my own reliable vehicle. References are available on request.</p></div>
         <div className="language-card"><div className="language-header"><span>LANGUAGES</span><span>11</span></div><p>Languages listed on my resume</p><div className="language-chips">{languages.map((language)=><span key={language}>{language}</span>)}</div><div className="language-note">I list languages here as resume information; fluency levels were not specified in the source document.</div></div></div></section>
 
-      <section id="contact" className="contact-section"><div className="wrap contact-wrap"><div className="section-index"><span>09 / NEXT CHAPTER</span><span>OPEN TO OPPORTUNITIES</span></div><p className="eyebrow">LET’S BUILD SOMETHING RELIABLE</p><h2>Have a good problem<br/>that needs <em>careful work?</em></h2><p className="contact-copy">I’m available immediately and open to on-site, hybrid or remote roles. If you’re looking for a full-stack developer who can move from product interfaces into APIs, data and cloud delivery, let’s talk.</p><div className="contact-actions"><a className="button button-lime" href="mailto:musamacheke.01@gmail.com">Email Musa <span>↗</span></a><a href="https://www.linkedin.com/in/musa-macheke-2abba2315" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href={GH} target="_blank" rel="noreferrer">GITHUB ↗</a></div></div></section>
+      <section id="contact" className="contact-section"><div className="wrap contact-wrap"><div className="section-index"><span>08 / NEXT CHAPTER</span><span>OPEN TO OPPORTUNITIES</span></div><p className="eyebrow">LET’S BUILD SOMETHING RELIABLE</p><h2>Have a good problem<br/>that needs <em>careful work?</em></h2><p className="contact-copy">I’m available immediately and open to on-site, hybrid or remote roles. If you’re looking for a full-stack developer who can move from product interfaces into APIs, data and cloud delivery, let’s talk.</p><div className="contact-actions"><a className="button button-lime" href="mailto:musamacheke.01@gmail.com">Email Musa <span>↗</span></a><a href="https://www.linkedin.com/in/musa-macheke-2abba2315" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href={GH} target="_blank" rel="noreferrer">GITHUB ↗</a></div></div></section>
     </main>
     <footer className="site-footer"><div className="wrap footer-inner"><a className="wordmark" href="#top"><span className="wordmark-mark">M<span>.</span></span><span className="wordmark-copy">MUSA MACHEKE<small>FULL-STACK DEVELOPER</small></span></a><p>BUILT WITH INTENTION · JOHANNESBURG, SOUTH AFRICA</p><a href="#top">BACK TO TOP ↑</a></div></footer>
     {activeDemo!==null&&<ProjectDemo project={activeDemo} onClose={()=>setActiveDemo(null)}/>}
