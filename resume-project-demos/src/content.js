@@ -165,16 +165,16 @@ export const softSkills = [
 ];
 
 export const education = [
-  { title: 'Diploma in Systems Development', institution: 'Boston City Campus', place: 'Johannesburg, South Africa', period: '2020 – 2022', detail: 'Formal systems-development education supporting a career spanning software design, programming, databases and application delivery.' },
-  { title: 'National Senior Certificate', institution: 'Lekamoso Secondary School', place: 'Etwatwa, South Africa', period: '2015 – 2019', detail: 'Completed secondary education and earned the National Senior Certificate.' }
+  { title: 'Diploma in Systems Development', institution: 'Boston City Campus', place: 'Johannesburg, South Africa', period: '2020 – 2022', detail: 'Completed a Diploma in Systems Development. The resume lists the qualification, institution, location and study period; it does not include modules, marks or a dissertation title.' },
+  { title: 'National Senior Certificate', institution: 'Lekamoso Secondary School', place: 'Etwatwa, South Africa', period: '2015 – 2019', detail: 'Completed secondary education and earned the National Senior Certificate. The resume does not list individual subjects or results.' }
 ];
 
 export const certifications = [
-  ['Microsoft Certified: Azure Fundamentals', 'AZ-900'],
-  ['Microsoft Certified: Azure Developer Associate', 'AZ-204'],
-  ['GitHub Foundations', 'GitHub'],
-  ['HashiCorp Certified: Terraform Associate', 'HashiCorp'],
-  ['Professional Scrum Master I', 'PSM I']
+  { name: 'Microsoft Certified: Azure Fundamentals', code: 'AZ-900', detail: 'Foundational knowledge of cloud concepts and Azure architecture, services, security, governance and management. It provides the vocabulary for reasoning about the Azure services used in application and platform delivery.' },
+  { name: 'Microsoft Certified: Azure Developer Associate', code: 'AZ-204', detail: 'Developer-focused Azure credential covering the design, build, test and maintenance of cloud applications and services. It complements hands-on work with APIs, app hosting, identity, containers, monitoring and deployment.' },
+  { name: 'GitHub Foundations', code: 'GitHub', detail: 'Foundational understanding of collaborating, contributing and working with repositories on GitHub—relevant to source control, pull requests, reviews and team delivery.' },
+  { name: 'HashiCorp Certified: Terraform Associate', code: 'HashiCorp', detail: 'Foundational Infrastructure-as-Code knowledge: Terraform configuration, providers, state, modules and the plan/apply workflow used to manage cloud infrastructure consistently.' },
+  { name: 'Professional Scrum Master I', code: 'PSM I', detail: 'Demonstrates knowledge of the Scrum framework and the Scrum Master accountabilities that help a team use Scrum effectively.' }
 ];
 
 export const languages = ['English', 'isiZulu', 'isiXhosa', 'Afrikaans', 'Sepedi', 'Setswana', 'Sesotho', 'Xitsonga', 'siSwati', 'Tshivenda', 'isiNdebele'];
