@@ -1,24 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
-
-const GH = 'https://github.com/MusaMacheke';
-const repositories = [
-  { name: 'ZenGo_Wallet', type: 'MOBILE · FINTECH', desc: 'A secure, full-stack multicurrency wallet for storing, sending and receiving crypto.', tech: ['TypeScript', 'Wallet', 'Fintech'], url: `${GH}/ZenGo_Wallet` },
-  { name: 'Tech_Mahindra_ecommerce', type: 'MOBILE · E-COMMERCE', desc: 'E-commerce application with dedicated customer and admin experiences.', tech: ['Dart', 'Commerce', 'Admin'], url: `${GH}/Tech_Mahindra_ecommerce` },
-  { name: 'FX', type: 'MOBILE · FINANCIAL LITERACY', desc: 'A family focused app that helps children learn to earn, save and work toward goals.', tech: ['Dart', 'Learning', 'Finance'], url: `${GH}/FX` },
-  { name: 'HBROS-landlord-app', type: 'WEB · PROPERTY TECH', desc: 'Meter management for property owners: track usage, allocate costs and streamline operations.', tech: ['TypeScript', 'Utilities', 'SaaS'], url: `${GH}/HBROS-landlord-app` },
-];
-const cases = [
-  { n: '01', title: 'Multi-tenant banking platform', client: 'FINserv Technologies', text: 'Hardened tenant boundaries across PostgreSQL and the API layer. Added row-level security, safe data backfills and cross-tenant integration tests.', tags: ['PostgreSQL RLS', 'Hono', 'Zod', 'Vitest'], outcome: 'Zero cross-tenant incidents', source: 'project-1-multi-tenant-banking-platform' },
-  { n: '02', title: 'Enterprise LLM gateway', client: 'FINserv Technologies', text: 'Built metering, configurable rate limits and safe provider fallback, with idempotent retries and OpenTelemetry traces.', tags: ['Python', 'TypeScript', 'OpenTelemetry', 'Kubernetes'], outcome: '32% lower cost per token', source: 'project-2-enterprise-llm-gateway' },
-  { n: '03', title: 'AI agents & MCP servers', client: 'FINserv Technologies', text: 'Created self-service platform tools with human approval, strict allow-lists, policy checks and auditable agent actions.', tags: ['Python', 'MCP', 'LangGraph', 'Key Vault'], outcome: '~25 hours saved each week', source: 'project-3-ai-agents-and-mcp-servers' },
-  { n: '04', title: 'ERP rewrite', client: 'ERP Solutions', text: 'Delivered inventory, order processing and reporting features while preserving legacy business rules through a Java, React and PostgreSQL migration.', tags: ['Java Spring Boot', 'React', 'PostgreSQL', 'JUnit'], outcome: '60+ features · 55% fewer support tickets', source: 'project-4-erp-rewrite' },
-  { n: '05', title: 'Banking application delivery', client: 'SBV Services · Banking', text: 'Built and supported secure .NET applications, Azure services and integrations for a regulated banking environment.', tags: ['C#', '.NET', 'Azure', 'SQL Server'], outcome: 'Business-critical applications shipped', source: 'project-5-banking-application-delivery' },
-];
-const skills = ['TypeScript', 'React', 'Next.js', 'Python', 'Node.js', 'Java / Spring', 'C# / .NET', 'PostgreSQL', 'SQL Server', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'Bicep', 'OpenTelemetry', 'MCP / AI agents'];
-const demoNames = ['tenant', 'gateway', 'agent', 'erp', 'banking'];
-
+import { GH, cases, repositories, experiences, skillGroups, softSkills, education, certifications, languages } from './content.js';
 function Arrow({ diagonal = false }) { return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>; }
 function GithubMark() { return <svg aria-hidden="true" viewBox="0 0 24 24" className="github-icon" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.16 1.74 1.16 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.52-2.51-.28-5.15-1.26-5.15-5.6 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.35-2.64 5.31-5.16 5.59.41.35.77 1.04.77 2.1v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>; }
 
@@ -47,60 +30,122 @@ function ProjectDemo({ project, onClose }) {
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [activeDemo, setActiveDemo] = React.useState(null);
-  const [active, setActive] = React.useState('All work');
-  const filters = ['All work', 'TypeScript', 'Dart'];
-  const shownRepos = repositories.filter((p) => active === 'All work' || p.tech.includes(active));
+  const [repoFilter, setRepoFilter] = React.useState('All');
+  const filters = ['All', 'TypeScript', 'Dart'];
+  const shownRepos = repositories.filter((repo) => repoFilter === 'All' || repo.tech.includes(repoFilter));
+
   return <>
-    <header className="topbar">
-      <a className="brand" href="#home" aria-label="Musa Macheke home"><span className="brand-mark">M.</span><span>MUSA MACHEKE<span className="brand-sub">FULL-STACK DEVELOPER</span></span></a>
+    <header className="site-header">
+      <a className="wordmark" href="#top" aria-label="Musa Macheke, back to top"><span className="wordmark-mark">M<span>.</span></span><span className="wordmark-copy">MUSA MACHEKE<small>FULL-STACK DEVELOPER</small></span></a>
       <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span/><span/></button>
-      <nav className={menuOpen ? 'nav open' : 'nav'}>
-        <a onClick={() => setMenuOpen(false)} href="#work">Work <span>01</span></a><a onClick={() => setMenuOpen(false)} href="#about">About <span>02</span></a><a onClick={() => setMenuOpen(false)} href="#contact">Contact <span>03</span></a>
-        <a className="nav-github" href={GH} target="_blank" rel="noreferrer"><GithubMark/> GitHub <Arrow diagonal/></a>
+      <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+        {[['Story','#summary'],['Experience','#experience'],['Projects','#projects'],['Skills','#skills'],['Education','#education']].map(([name,href])=><a key={name} href={href} onClick={()=>setMenuOpen(false)}>{name}</a>)}
+        <a className="nav-contact" href="#contact" onClick={()=>setMenuOpen(false)}>Let’s talk <span>↗</span></a>
       </nav>
     </header>
-    <main id="home">
-      <section className="hero shell">
-        <div className="hero-copy"><p className="eyebrow"><i/> AVAILABLE FOR THE RIGHT OPPORTUNITY <span>· JOHANNESBURG, ZA</span></p>
-          <h1>Building software<br/>that <em>earns its place.</em></h1>
-          <p className="hero-lead">I’m Musa — a full-stack developer working across product, platform and cloud. I turn complex problems into dependable software people can use with confidence.</p>
-          <div className="hero-actions"><a className="button button-accent" href="#work">Explore my work <Arrow/></a><a className="text-link" href="mailto:musamacheke.01@gmail.com">Let’s talk <Arrow diagonal/></a></div>
+    <main id="top">
+      <section className="hero-section">
+        <div className="hero-grain" aria-hidden="true"/><div className="hero-orb orb-one"/><div className="hero-orb orb-two"/>
+        <div className="hero-inner wrap">
+          <div className="hero-copy">
+            <div className="availability"><i/> AVAILABLE NOW <span>· JOHANNESBURG, SOUTH AFRICA</span></div>
+            <p className="hero-overline">PRODUCT ENGINEERING / CLOUD / AI PLATFORMS</p>
+            <h1>Good software<br/>should <em>earn trust.</em></h1>
+            <p className="hero-summary">I’m Musa Macheke, a full-stack developer with 4+ years of professional experience building and supporting production software across frontend, backend, APIs, databases and cloud. I take scoped features from implementation through testing, review and deployment, and I care about the reliability, security and clarity that make software useful after release.</p>
+            <div className="hero-cta"><a className="button button-lime" href="#projects">Explore the work <span>↓</span></a><a className="button button-quiet" href="mailto:musamacheke.01@gmail.com">Start a conversation <span>↗</span></a></div>
+            <div className="hero-proof"><span>JOHANNESBURG, ZA</span><b>·</b><span>ONSITE · HYBRID · REMOTE</span><b>·</b><a href={GH} target="_blank" rel="noreferrer">OPEN SOURCE ON GITHUB ↗</a></div>
+          </div>
+          <div className="hero-visual" aria-label="Illustration of connected software services and reliable delivery">
+            <div className="visual-topline"><span><i/> SYSTEMS STATUS</span><span>01 / 04</span></div>
+            <div className="visual-center"><div className="orbit orbit-large"/><div className="orbit orbit-small"/><div className="visual-core"><span>✳</span><b>BUILD<br/>WITH CARE</b></div><div className="orbit-node node-top">API</div><div className="orbit-node node-right">DB</div><div className="orbit-node node-bottom">CLOUD</div><div className="orbit-node node-left">UI</div></div>
+            <div className="visual-caption"><span>RELIABILITY IS A FEATURE</span><span>● ALL SYSTEMS THINKING</span></div>
+            <div className="visual-sticker">SHIP<br/><em>WITH</em><br/>INTENTION</div>
+          </div>
+          <div className="hero-metrics">
+            <div><strong>4<span>+</span></strong><small>YEARS BUILDING SOFTWARE</small></div><div><strong>60<span>+</span></strong><small>ERP FEATURES SHIPPED</small></div><div><strong>32<span>%</span></strong><small>LOWER COST PER TOKEN</small></div><div><strong>25<span>h</span></strong><small>WEEKLY OPS TIME SAVED</small></div>
+          </div>
         </div>
-        <div className="hero-art" aria-label="Abstract architectural illustration of connected software systems">
-          <div className="art-grid"/><div className="art-circle"/><div className="art-orbit"/><div className="art-core"><span className="core-spark">✳</span><span>SHIP<br/>WITH CARE</span></div>
-          <div className="art-label label-top">SYSTEMS / 01</div><div className="art-label label-bottom">RELIABILITY IS A FEATURE <i>↗</i></div><div className="art-sticker">GOOD<br/>BY DESIGN</div><div className="art-node node-a"/><div className="art-node node-b"/>
-        </div>
-        <div className="hero-foot"><span>01 / 04</span><span>FROM INTERFACE TO INFRASTRUCTURE</span><a href="#about">SCROLL TO EXPLORE ↓</a></div>
+        <div className="ticker" aria-label="Areas of experience"><div>{['FINANCIAL SERVICES','ERP & COMMERCE','CLOUD PLATFORMS','AI SYSTEMS','RELIABLE DELIVERY','FINANCIAL SERVICES','ERP & COMMERCE','CLOUD PLATFORMS','AI SYSTEMS','RELIABLE DELIVERY'].map((word,i)=><span key={i}>{word}<i>✳</i></span>)}</div></div>
       </section>
 
-      <section className="trust-strip"><div className="shell strip-inner"><span className="strip-label">EXPERIENCE ACROSS</span><span>FINANCIAL SERVICES</span><b>·</b><span>ERP & COMMERCE</span><b>·</b><span>CLOUD PLATFORMS</span><b>·</b><span>AI SYSTEMS</span></div></section>
-
-      <section id="work" className="section shell">
-        <div className="section-head"><div><p className="eyebrow">01 — SELECTED WORK</p><h2>Complex systems.<br/><em>Hands-on demos.</em></h2></div><p className="section-intro">Step inside five interactive demonstrations inspired by my professional experience. Try the tenant switch, route a model request, approve an agent, manage ERP stock or explore a banking dashboard.</p></div>
-        <div className="case-label"><span>CASE STUDIES <small>PROFESSIONAL EXPERIENCE</small></span><span>DETAILS FROM RESUME</span></div>
-        <div className="case-list">{cases.map((item, index) => <article className="case-row" key={item.n}><span className="case-num">{item.n}</span><div className="case-main"><p className="case-client">{item.client}</p><h3>{item.title}</h3><p>{item.text}</p><div className="tag-list">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="case-actions"><button className="demo-link" onClick={()=>setActiveDemo(index)}>Open interactive demo <Arrow diagonal/></button><a className="source-link" href={`https://github.com/MusaMacheke/Musa_Macheke_Portfolio/blob/resume-project-demos/resume-project-demos/README.md#${item.source}`} target="_blank" rel="noreferrer"><GithubMark/> GitHub project notes <Arrow diagonal/></a></div></div><div className="case-result"><span>RESULT IN ROLE</span><strong>{item.outcome}</strong><span className="resume-note">As described in resume</span></div></article>)}</div>
-        <div className="repo-head"><div><p className="eyebrow">PUBLIC REPOSITORIES</p><h3>Code you can <em>explore.</em></h3></div><a className="text-link" href={`${GH}?tab=repositories`} target="_blank" rel="noreferrer">All repositories <Arrow diagonal/></a></div>
-        <div className="filters" aria-label="Filter repositories">{filters.map((filter) => <button key={filter} className={active === filter ? 'filter active' : 'filter'} onClick={() => setActive(filter)}>{filter}</button>)}</div>
-        <div className="repo-grid">{shownRepos.map((repo) => <a key={repo.name} className="repo-card" href={repo.url} target="_blank" rel="noreferrer"><div className="repo-card-top"><span>{repo.type}</span><Arrow diagonal/></div><h4>{repo.name}</h4><p>{repo.desc}</p><div className="tag-list">{repo.tech.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="repo-link"><GithubMark/> VIEW REPOSITORY</div></a>)}</div>
-        <p className="repo-note">The interactive examples above are original browser demos that illustrate the kind of systems in my resume. Employer case studies are not represented as open-source company code. The public projects below link to their actual repositories.</p>
+      <section id="summary" className="section summary-section wrap">
+        <div className="section-index"><span>01 / PROFILE</span><span>A FULLER INTRODUCTION</span></div>
+        <div className="summary-layout"><div><p className="eyebrow">PROFESSIONAL SUMMARY</p><h2>From first commit<br/>to <em>steady state.</em></h2></div>
+          <div className="summary-copy"><p className="lead-copy">I build across the product and platform boundary: customer-facing interfaces, backend services, APIs, data models and the cloud infrastructure that keeps them available. I’ve worked in Agile and DevOps teams on multi-tenant business platforms, enterprise ERP modernisation and AI/LLM infrastructure.</p><p>My core stack includes TypeScript, Python, React/Next.js, Node.js, Java Spring Boot and .NET Core. I bring deep practical experience with PostgreSQL and SQL Server, Docker and Kubernetes, Azure, Terraform and Bicep. I use testing, code review, CI/CD and OpenTelemetry-based observability as part of delivery—not as work to postpone until the end.</p><p>I’m a hands-on, delivery-focused developer. I take ownership, ask the right questions early, and value clear communication, thoughtful testing, secure implementation and code that remains maintainable after the feature ships.</p><div className="summary-foot"><span>PRODUCT-MINDED</span><span>SECURITY-CONSCIOUS</span><span>OPERATIONS-AWARE</span></div></div>
+        </div>
       </section>
 
-      <section id="about" className="about-band"><div className="shell about-layout"><div><p className="eyebrow">02 — A LITTLE ABOUT ME</p><h2>Curious by nature.<br/><em>Reliable by design.</em></h2></div><div className="about-copy"><p>My work spans the full delivery path: shaping an idea, building its interface and services, and getting it running reliably in the cloud. I’m comfortable taking ownership and equally comfortable asking the right question early.</p><p>Across fintech, ERP and platform teams, I’ve learned that good engineering is more than a clever solution. It’s clear communication, thoughtful testing and software that keeps doing its job after release.</p><div className="metrics"><div><strong>4<span>+</span></strong><small>YEARS IN SOFTWARE</small></div><div><strong>60<span>+</span></strong><small>FEATURES DELIVERED</small></div><div><strong>3</strong><small>INDUSTRIES</small></div></div></div></div></section>
+      <section id="experience" className="section experience-section">
+        <div className="wrap"><div className="section-index"><span>02 / EXPERIENCE</span><span>THREE TEAMS · THREE CONTEXTS</span></div>
+          <div className="section-title-row"><div><p className="eyebrow">PROFESSIONAL EXPERIENCE</p><h2>Built in the real<br/><em>world of delivery.</em></h2></div><p className="section-deck">My career has moved from secure banking applications, through a large ERP rewrite, into multi-tenant finance and AI platform engineering. Each role added a new layer to how I think about software in production.</p></div>
+          <div className="experience-list">{experiences.map((job,index)=><article className="experience-card" key={job.company}>
+            <div className="experience-rail"><span className="exp-number">0{index+1}</span><span className="exp-line"/><span className="exp-dot"/></div>
+            <div className="experience-main"><div className="experience-heading"><div><p className="eyebrow">{job.period}</p><h3>{job.role}</h3><p className="company-line">{job.company} <span>·</span> {job.place}</p></div><span className="experience-tag">{index===0?'PLATFORM':index===1?'PRODUCT':'BANKING'}</span></div>
+              <p className="experience-overview">{job.overview}</p>
+              <h4 className="micro-heading">WHAT I DID AND DELIVERED</h4>
+              <div className="achievement-grid">{job.highlights.map(([title,copy])=><div className="achievement" key={title}><span className="check-mark">↗</span><div><h5>{title}</h5><p>{copy}</p></div></div>)}</div>
+              {job.outcome&&<div className="outcome-banner"><span>ROLE OUTCOME</span><p>{job.outcome}</p></div>}
+              <div className="tech-stack-row"><span>TECHNOLOGIES</span><p>{job.technologies}</p></div>
+            </div>
+          </article>)}</div>
+        </div>
+      </section>
 
-      <section className="section shell career-section"><div className="section-head compact"><div><p className="eyebrow">03 — THE JOURNEY</p><h2>Experience that<br/><em>travels with me.</em></h2></div><div className="career-aside">Practical lessons from product teams, legacy systems and cloud platforms.</div></div><div className="timeline">
-        <article><span className="timeline-date">MAR 2025 — NOV 2026</span><div><h3>Full-Stack Developer <small>Finserv Technologies Pvt Ltd</small></h3><p>Multi-tenant banking, enterprise AI gateway and platform engineering across React, Python, PostgreSQL and Azure.</p></div><span className="timeline-kind">PLATFORM</span></article>
-        <article><span className="timeline-date">JAN 2023 — FEB 2025</span><div><h3>Full-Stack Developer <small>ERP Solutions · Germiston</small></h3><p>Full-stack ERP rewrite, legacy behavior matching and production feature delivery with React, Spring Boot and PostgreSQL.</p></div><span className="timeline-kind">PRODUCT</span></article>
-        <article><span className="timeline-date">FEB 2021 — DEC 2022</span><div><h3>Junior / Intermediate .NET Developer <small>SBV Services · Banking</small></h3><p>Delivered and supported secure banking applications, integrations and Azure hosted services.</p></div><span className="timeline-kind">CLOUD</span></article>
+      <section id="projects" className="section projects-section wrap">
+        <div className="section-index"><span>03 / SELECTED PROJECTS</span><span>CASE STUDIES WITH THE DETAILS</span></div>
+        <div className="section-title-row"><div><p className="eyebrow">SYSTEMS, PROBLEMS, OUTCOMES</p><h2>What I worked on.<br/><em>What I changed.</em></h2></div><p className="section-deck">These case studies turn the project notes in my resume into a fuller account of the context, my contribution, the hard parts, the tools and the outcome. Expand any area or try the interactive walkthrough.</p></div>
+        <div className="case-grid">{cases.map((item,index)=><article className={'case-card case-tone-'+index} key={item.n}>
+          <div className="case-card-top"><span className="case-number">{item.n} / 05</span><span className="case-client">{item.client}</span></div>
+          <h3>{item.title}</h3><p className="case-lead">{item.text}</p>
+          <div className="case-punchline"><span>IMPACT</span><strong>{index===0?'Zero downtime · zero data incidents':index===1?'32% lower cost per token':index===2?'~25 hours saved each week':index===3?'60+ features · ~55% fewer tickets':'High-availability banking apps'}</strong></div>
+          <div className="case-details">
+            <section><h4><i>01</i> CONTEXT</h4><p>{item.context}</p></section>
+            <section><h4><i>02</i> MY CONTRIBUTION</h4><ul>{item.contribution.map((point,i)=><li key={i}>{point}</li>)}</ul></section>
+            <section><h4><i>03</i> THE CHALLENGE</h4><p>{item.challenge}</p></section>
+            <section><h4><i>04</i> RESULT</h4><p>{item.outcome}</p></section>
+            <section className="case-tech"><h4><i>05</i> TECHNOLOGIES & METHODS</h4><div className="chip-cloud">{item.technologies.map((tech)=><span key={tech}>{tech}</span>)}</div></section>
+          </div>
+          <div className="case-actions"><button className="demo-button" onClick={()=>setActiveDemo(index)}>Try the sample-data demo <span>↗</span></button><a href={GH+'/Musa_Macheke_Portfolio/blob/main/resume-project-demos/README.md#'+item.source} target="_blank" rel="noreferrer">GitHub project notes ↗</a></div>
+          <p className="sample-disclaimer">The walkthrough is an original portfolio demonstration using fictional sample data. It is not the employer’s production system or source code.</p>
+        </article>)}</div>
+      </section>
+
+      <section className="repositories-section">
+        <div className="wrap"><div className="section-index"><span>04 / PUBLIC CODE</span><span>LINKED TO THE ORIGINAL REPOSITORIES</span></div>
+          <div className="section-title-row"><div><p className="eyebrow">GITHUB PROJECTS</p><h2>Real repos.<br/><em>Open to explore.</em></h2></div><a className="all-repos-link" href={GH+'?tab=repositories'} target="_blank" rel="noreferrer">Browse Musa’s GitHub ↗</a></div>
+          <div className="repo-filters" aria-label="Filter public repositories">{filters.map((filter)=><button key={filter} className={repoFilter===filter?'is-active':''} onClick={()=>setRepoFilter(filter)}>{filter==='All'?'All repositories':filter}</button>)}</div>
+          <div className="repo-grid">{shownRepos.map((repo,index)=><a className="repo-card" key={repo.name} href={repo.url} target="_blank" rel="noreferrer"><div className="repo-card-meta"><span>0{index+1} / {repo.type}</span><b>↗</b></div><h3>{repo.name}</h3><p>{repo.desc}</p><div className="chip-cloud">{repo.tech.map((tech)=><span key={tech}>{tech}</span>)}</div><div className="repo-open">OPEN REPOSITORY <span>→</span></div></a>)}</div>
+          <p className="repo-footnote">These four cards link to public repositories in my GitHub account. The five resume case studies above describe work delivered within employers and are presented here as sample-data demonstrations, not as employer-owned code.</p>
+        </div>
+      </section>
+
+      <section id="skills" className="section skills-section wrap">
+        <div className="section-index"><span>05 / TOOLKIT</span><span>THE FULL SKILL INVENTORY FROM MY RESUME</span></div>
+        <div className="section-title-row"><div><p className="eyebrow">TECHNICAL SKILLS</p><h2>Broad range.<br/><em>Useful depth.</em></h2></div><p className="section-deck">The work above shows how I apply these tools. Here’s the complete technical inventory, grouped by the part of delivery where I use it.</p></div>
+        <div className="skill-groups">{skillGroups.map((group,index)=><article className="skill-group" key={group.title}><div className="skill-group-heading"><span>0{index+1}</span><h3>{group.title}</h3></div><div className="chip-cloud">{group.skills.map((skill)=><span key={skill}>{skill}</span>)}</div></article>)}</div>
+      </section>
+
+      <section className="soft-skills-section"><div className="wrap"><div className="section-index"><span>06 / HOW I WORK</span><span>SOFT SKILLS, IN PRACTICE</span></div>
+        <div className="section-title-row"><div><p className="eyebrow">WAYS OF WORKING</p><h2>How I help a team<br/><em>move forward.</em></h2></div><p className="section-deck">The people side of engineering is part of the craft: I bring ownership, communication and steady problem-solving into the same day-to-day work as code and cloud.</p></div>
+        <div className="soft-skill-grid">{softSkills.map(([title,copy],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </div></section>
 
-      <section className="skills-band"><div className="shell skills-layout"><div><p className="eyebrow">TOOLKIT</p><h2>Useful range.<br/><em>Strong foundations.</em></h2></div><div className="skills-list">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></div></section>
+      <section id="education" className="section credentials-section wrap">
+        <div className="section-index"><span>07 / EDUCATION & CREDENTIALS</span><span>FOUNDATION · CONTINUOUS LEARNING</span></div>
+        <div className="section-title-row"><div><p className="eyebrow">EDUCATION & CERTIFICATIONS</p><h2>Learning, then<br/><em>putting it to work.</em></h2></div><p className="section-deck">Formal education gave me my systems-development foundation. Industry credentials reflect continued learning across Azure, infrastructure as code, GitHub workflows and Scrum.</p></div>
+        <div className="credential-columns"><div className="education-column"><h3 className="micro-heading">EDUCATION</h3>{education.map((item,index)=><article className="education-card" key={item.title}><span>0{index+1}</span><div><p className="eyebrow">{item.period}</p><h4>{item.title}</h4><b>{item.institution}</b><p className="education-place">{item.place}</p><p>{item.detail}</p></div></article>)}</div>
+          <div className="cert-column"><h3 className="micro-heading">CERTIFICATIONS</h3>{certifications.map(([name,issuer],index)=><article className="cert-card" key={name}><span className="cert-medal">✳</span><div><small>CREDENTIAL 0{index+1} · {issuer}</small><h4>{name}</h4></div><span className="cert-arrow">↗</span></article>)}</div></div>
+      </section>
 
-      <section id="contact" className="contact-section shell"><div className="contact-kicker"><p className="eyebrow">04 — NEXT CHAPTER</p><span>OPEN TO ONSITE · HYBRID · REMOTE</span></div><h2>Have a meaningful<br/>problem to <em>solve?</em></h2><div className="contact-bottom"><a className="button button-accent" href="mailto:musamacheke.01@gmail.com">Start a conversation <Arrow diagonal/></a><div className="contact-links"><a href="mailto:musamacheke.01@gmail.com">EMAIL <Arrow diagonal/></a><a href="https://www.linkedin.com/in/musa-macheke-2abba2315" target="_blank" rel="noreferrer">LINKEDIN <Arrow diagonal/></a><a href={GH} target="_blank" rel="noreferrer">GITHUB <Arrow diagonal/></a></div></div></section>
+      <section className="personal-section"><div className="wrap personal-grid"><div><div className="section-index"><span>08 / ADDITIONAL INFORMATION</span><span>BASED IN JOHANNESBURG</span></div><p className="eyebrow">PRACTICAL DETAILS</p><h2>Ready for the<br/><em>next problem.</em></h2><p className="personal-copy">Available immediately. South African citizen. Open to on-site opportunities in Sandton, Johannesburg or Menlyn, as well as hybrid or remote work. I hold a Code C1 driver’s licence and have my own reliable vehicle. References are available on request.</p></div>
+        <div className="language-card"><div className="language-header"><span>LANGUAGES</span><span>11</span></div><p>Languages listed on my resume</p><div className="language-chips">{languages.map((language)=><span key={language}>{language}</span>)}</div><div className="language-note">I list languages here as resume information; fluency levels were not specified in the source document.</div></div></div></section>
+
+      <section id="contact" className="contact-section"><div className="wrap contact-wrap"><div className="section-index"><span>09 / NEXT CHAPTER</span><span>OPEN TO OPPORTUNITIES</span></div><p className="eyebrow">LET’S BUILD SOMETHING RELIABLE</p><h2>Have a good problem<br/>that needs <em>careful work?</em></h2><p className="contact-copy">I’m available immediately and open to on-site, hybrid or remote roles. If you’re looking for a full-stack developer who can move from product interfaces into APIs, data and cloud delivery, let’s talk.</p><div className="contact-actions"><a className="button button-lime" href="mailto:musamacheke.01@gmail.com">Email Musa <span>↗</span></a><a href="https://www.linkedin.com/in/musa-macheke-2abba2315" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href={GH} target="_blank" rel="noreferrer">GITHUB ↗</a></div></div></section>
     </main>
-    <footer className="footer shell"><a className="brand" href="#home"><span className="brand-mark">M.</span><span>MUSA MACHEKE<span className="brand-sub">FULL-STACK DEVELOPER</span></span></a><span>BUILT WITH INTENTION · JOHANNESBURG, ZA</span><a href="#home">BACK TO TOP ↑</a></footer>
+    <footer className="site-footer"><div className="wrap footer-inner"><a className="wordmark" href="#top"><span className="wordmark-mark">M<span>.</span></span><span className="wordmark-copy">MUSA MACHEKE<small>FULL-STACK DEVELOPER</small></span></a><p>BUILT WITH INTENTION · JOHANNESBURG, SOUTH AFRICA</p><a href="#top">BACK TO TOP ↑</a></div></footer>
     {activeDemo!==null&&<ProjectDemo project={activeDemo} onClose={()=>setActiveDemo(null)}/>}
   </>;
 }
-
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
+
 
