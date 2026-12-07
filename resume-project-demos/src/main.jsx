@@ -2,34 +2,13 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 import { GH, cases, experiences, skillGroups, softSkills, education, certifications, languages } from './content.js';
-function Arrow({ diagonal = false }) { return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span>; }
-function GithubMark() { return <svg aria-hidden="true" viewBox="0 0 24 24" className="github-icon" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.16 1.74 1.16 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.52-2.51-.28-5.15-1.26-5.15-5.6 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.35-2.64 5.31-5.16 5.59.41.35.77 1.04.77 2.1v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>; }
-
-function ProjectDemo({ project, onClose }) {
-  const [tenant, setTenant] = React.useState('Northstar Bank');
-  const [prompt, setPrompt] = React.useState('Summarize this quarter’s payment trends');
-  const [model, setModel] = React.useState('Swift-8B');
-  const [gatewayResult, setGatewayResult] = React.useState('');
-  const [agentStatus, setAgentStatus] = React.useState('Awaiting approval');
-  const [audit, setAudit] = React.useState(['Agent requested: provision a staging environment']);
-  const [stock, setStock] = React.useState([24, 11, 38]);
-  const [orders, setOrders] = React.useState(3);
-  const [selectedBankTab, setSelectedBankTab] = React.useState('Overview');
-  const [toast, setToast] = React.useState('');
-  const showToast = (message) => { setToast(message); window.setTimeout(() => setToast(''), 2400); };
-  const tenants = { 'Northstar Bank': ['Business account · •• 0824', 'Savings account · •• 1946', 'Client settlement · •• 7512'], 'Cedar Finance': ['Operating account · •• 1190', 'Merchant clearing · •• 5421'] };
-  return <div className="demo-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}><section className="demo-window" role="dialog" aria-modal="true" aria-labelledby="demo-title"><div className="demo-window-bar"><span className="window-lights"><i/><i/><i/></span><span>BUILD / RUN / INSPECT</span><button onClick={onClose} aria-label="Close live project demo">×</button></div><div className="demo-content"><div className="demo-heading"><div><p className="eyebrow">LIVE BROWSER DEMO · SAMPLE DATA</p><h2 id="demo-title">{cases[project].title}</h2></div><span className="demo-chip"><i/> INTERACTIVE</span></div>
-    {project === 0 && <div className="mini-app tenant-app"><div className="mini-sidebar"><b>ledger<span>●</span></b><small>WORKSPACE</small><a className="selected">◈ &nbsp; Accounts</a><a>↗ &nbsp; Transfers</a><a>☷ &nbsp; Activity</a><div className="sidebar-tenant"><small>ACTIVE TENANT</small><select value={tenant} onChange={(e) => setTenant(e.target.value)}>{Object.keys(tenants).map((x) => <option key={x}>{x}</option>)}</select></div></div><div className="mini-main"><div className="mini-app-top"><span>Accounts / All accounts</span><span>Protected by row-level security ◉</span></div><h3>{tenant}</h3><p>Only accounts scoped to the selected tenant are returned.</p><div className="account-list">{tenants[tenant].map((item, index) => <div key={item}><span className="account-symbol">{['↗','◉','↔'][index%3]}</span><strong>{item.split(' · ')[0]}<small>{item.split(' · ')[1]}</small></strong><span className="secure-tag">TENANT VERIFIED</span></div>)}</div><div className="security-note"><span>✓</span> Tenant context is checked before data access. Switch tenants to see the isolated account set.</div></div></div>}
-    {project === 1 && <div className="mini-app gateway-app"><div className="gateway-top"><span>MODEL ROUTER <b>● ONLINE</b></span><span>REQUESTS THIS SESSION <strong>01,284</strong></span></div><div className="gateway-body"><label>YOUR REQUEST<textarea value={prompt} onChange={(e)=>setPrompt(e.target.value)} rows="3"/></label><div className="gateway-controls"><label>ROUTE TO<select value={model} onChange={(e)=>setModel(e.target.value)}><option>Swift-8B</option><option>Reasoner-70B</option><option>Hosted fallback</option></select></label><button className="mini-button" onClick={()=>{setGatewayResult(`Routed to ${model}. Usage metered, quota checked and request logged with an idempotency key.`);}}>Run request <Arrow/></button></div>{gatewayResult&&<div className="gateway-result"><span>✓ REQUEST COMPLETED · 184 TOKENS · 42 MS</span><p>{gatewayResult}</p><small>Fallback route available · Duplicate delivery protected · Trace ID: trc_72fa</small></div>}</div><div className="meter-row"><span>MONTHLY QUOTA</span><div><i/></div><b>68%</b></div></div>}
-    {project === 2 && <div className="mini-app agent-app"><div className="agent-context"><span className="agent-avatar">✳</span><div><b>Platform helper</b><small>Agent session · staging request</small></div><span className="approval-pill">● HUMAN REVIEW</span></div><div className="agent-request"><small>PROPOSED ACTION</small><h3>Provision a staging environment</h3><p>The agent wants to create a temporary staging environment for the payments service. This action is on the approved tools list and requests no production access.</p><div className="permission-row"><span>✓ ALLOWED TOOL</span><span>✓ POLICY PASSED</span><span>✓ NO SECRET VALUES</span></div>{agentStatus==='Awaiting approval'?<div className="approval-actions"><button className="approve" onClick={()=>{setAgentStatus('Approved · completed');setAudit((x)=>[...x,'Approved by Musa · staging environment provisioned']);}}>Approve & run <Arrow/></button><button className="reject" onClick={()=>{setAgentStatus('Declined');setAudit((x)=>[...x,'Declined by Musa · action blocked']);}}>Decline</button></div>:<div className="agent-done">✓ {agentStatus}</div>}</div><div className="audit-trail"><b>APPEND-ONLY AUDIT TRAIL</b>{audit.map((entry,i)=><p key={i}><span>10:{42+i} AM</span>{entry}</p>)}</div></div>}
-    {project === 3 && <div className="mini-app erp-app"><div className="erp-top"><div><small>INVENTORY / WAREHOUSE 04</small><h3>Stock overview</h3></div><button className="mini-button" onClick={()=>setOrders((n)=>n+1)}>＋ Create order</button></div><div className="erp-stats"><div><small>OPEN ORDERS</small><b>{String(orders).padStart(2,'0')}</b><span>Across all customers</span></div><div><small>STOCK VALUE</small><b>R 284,920</b><span>3 tracked products</span></div><div><small>LOW STOCK</small><b>{stock.filter((n)=>n<15).length}</b><span>Needs replenishment</span></div></div><div className="stock-table"><div className="stock-header"><span>PRODUCT</span><span>SKU</span><span>IN STOCK</span><span>STATUS</span><span/></div>{['Hydraulic pump','Control unit','Filter assembly'].map((name,i)=><div className="stock-row" key={name}><b>{name}</b><span>ERP-0{i+1}48</span><strong>{stock[i]} units</strong><span className={stock[i]<15?'stock-low':'stock-ok'}>{stock[i]<15?'Reorder':'Healthy'}</span><button onClick={()=>setStock((values)=>values.map((value,j)=>j===i?value+1:value))} aria-label={`Receive one ${name}`}>+1</button></div>)}</div><p className="erp-footnote">Demo action: receive one unit into inventory or create a draft customer order.</p></div>}
-    {project === 4 && <div className="mini-app bank-app"><div className="bank-nav"><b>northstar<span>✦</span></b><div>{['Overview','Payments','Statements'].map((tab)=><button onClick={()=>setSelectedBankTab(tab)} className={selectedBankTab===tab?'current':''} key={tab}>{tab}</button>)}</div><span className="avatar-small">MM</span></div><div className="bank-content"><small>BUSINESS ACCOUNT · •• 0824</small><h3>{selectedBankTab==='Overview'?'Good morning, Musa':selectedBankTab}</h3><div className="balance-card"><span>AVAILABLE BALANCE</span><strong>R 248,590<span>.00</span></strong><small>Updated just now · Secure session active</small></div><div className="bank-actions"><button onClick={()=>showToast('Secure payment flow opened for a demo beneficiary.')}>↗ &nbsp; Pay</button><button onClick={()=>showToast('Transfer form opened. No real funds are moved.')}>⇄ &nbsp; Transfer</button><button onClick={()=>showToast('Your statement is ready in this demo.')}>↓ &nbsp; Statement</button></div><div className="transaction-row"><b>Recent activity</b><span>VIEW ALL →</span></div>{['Salary payment','Cloud services','Office supplies'].map((x,i)=><div className="transaction" key={x}><i>{['↙','↗','↗'][i]}</i><span>{x}<small>{['Today, 09:21','Yesterday','05 May'][i]}</small></span><b>{i===0?'+ R 42,500':`− R ${(i+1)*1280}.00`}</b></div>)}</div>{toast&&<div className="toast">✓ {toast}</div>}</div>}
-    <div className="demo-foot"><span>DEMONSTRATION UI · SAMPLE DATA ONLY</span><span>Built from the experience described in the resume</span></div></div></section></div>;
-}
-
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
-  const [activeDemo, setActiveDemo] = React.useState(null);
+  const [theme, setTheme] = React.useState(() => window.localStorage.getItem('musa-portfolio-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  React.useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('musa-portfolio-theme', theme);
+  }, [theme]);
 
   return <>
     <header className="site-header">
@@ -38,6 +17,7 @@ function App() {
       <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
         {[['Story','#summary'],['Experience','#experience'],['Projects','#projects'],['Skills','#skills'],['Education','#education']].map(([name,href])=><a key={name} href={href} onClick={()=>setMenuOpen(false)}>{name}</a>)}
         <a className="nav-contact" href="#contact" onClick={()=>setMenuOpen(false)}>Let’s talk <span>↗</span></a>
+        <button className="theme-toggle" type="button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={`Switch to ${theme==='dark'?'light':'dark'} theme`} title={`Switch to ${theme==='dark'?'light':'dark'} theme`}><span aria-hidden="true">{theme==='dark'?'☀':'☾'}</span>{theme==='dark'?'Light':'Dark'} theme</button>
       </nav>
     </header>
     <main id="top">
@@ -90,9 +70,9 @@ function App() {
 
       <section id="projects" className="section projects-section wrap">
         <div className="section-index"><span>03 / SELECTED PROJECTS</span><span>CASE STUDIES WITH THE DETAILS</span></div>
-        <div className="section-title-row"><div><p className="eyebrow">SYSTEMS, PROBLEMS, OUTCOMES</p><h2>What I worked on.<br/><em>What I changed.</em></h2></div><p className="section-deck">These case studies turn the project notes in my resume into a fuller account of the context, my contribution, the hard parts, the tools and the outcome. Expand any area or try the interactive walkthrough.</p></div>
+        <div className="section-title-row"><div><p className="eyebrow">SYSTEMS, PROBLEMS, OUTCOMES</p><h2>Real work.<br/><em>Clear outcomes.</em></h2></div><p className="section-deck">These five case studies describe real projects I worked on in the roles above. Each explains the context, my contribution, the challenge and the outcome. The GitHub links lead to related public reference code maintained by its original owner; they are separate repositories, not the employers’ source code.</p></div>
         <div className="case-grid">{cases.map((item,index)=><article className={'case-card case-tone-'+index} key={item.n}>
-          <div className="case-card-top"><span className="case-number">{item.n} / 05</span><span className="case-client">{item.client}</span></div>
+          <div className="case-card-top"><span className="case-number">{item.n} / 05</span><span className="case-client">{item.client}</span><span className="project-type">PROFESSIONAL PROJECT</span></div>
           <h3>{item.title}</h3><p className="case-lead">{item.text}</p>
           <div className="case-punchline"><span>IMPACT</span><strong>{index===0?'Zero downtime · zero data incidents':index===1?'32% lower cost per token':index===2?'~25 hours saved each week':index===3?'60+ features · ~55% fewer tickets':'High-availability banking apps'}</strong></div>
           <div className="case-details">
@@ -102,8 +82,7 @@ function App() {
             <section><h4><i>04</i> RESULT</h4><p>{item.outcome}</p></section>
             <section className="case-tech"><h4><i>05</i> TECHNOLOGIES & METHODS</h4><div className="chip-cloud">{item.technologies.map((tech)=><span key={tech}>{tech}</span>)}</div></section>
           </div>
-          <div className="case-actions"><button className="demo-button" onClick={()=>setActiveDemo(index)}>Try the sample-data demo <span>↗</span></button><a href={GH+'/Musa_Macheke_Portfolio/blob/main/resume-project-demos/README.md#'+item.source} target="_blank" rel="noreferrer">GitHub project notes ↗</a></div>
-          <p className="sample-disclaimer">The walkthrough is an original portfolio demonstration using fictional sample data. It is not the employer’s production system or source code.</p>
+          <div className="case-actions"><a className="reference-link" href={item.referenceUrl} target="_blank" rel="noreferrer">Related open-source code <span aria-hidden="true">↗</span></a>{item.liveUrl&&<a className="reference-live-link" href={item.liveUrl} target="_blank" rel="noreferrer">Live site <span aria-hidden="true">↗</span></a>}<span className="reference-owner">{item.referenceName} · maintained by {item.referenceOwner}</span></div>
         </article>)}</div>
       </section>
 
@@ -131,9 +110,7 @@ function App() {
       <section id="contact" className="contact-section"><div className="wrap contact-wrap"><div className="section-index"><span>08 / NEXT CHAPTER</span><span>OPEN TO OPPORTUNITIES</span></div><p className="eyebrow">LET’S BUILD SOMETHING RELIABLE</p><h2>Have a good problem<br/>that needs <em>careful work?</em></h2><p className="contact-copy">I’m available immediately and open to on-site, hybrid or remote roles. If you’re looking for a full-stack developer who can move from product interfaces into APIs, data and cloud delivery, let’s talk.</p><div className="contact-actions"><a className="button button-lime" href="mailto:musamacheke.01@gmail.com">Email Musa <span>↗</span></a><a href="https://www.linkedin.com/in/musa-macheke-2abba2315" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href={GH} target="_blank" rel="noreferrer">GITHUB ↗</a></div></div></section>
     </main>
     <footer className="site-footer"><div className="wrap footer-inner"><a className="wordmark" href="#top"><span className="wordmark-mark">M<span>.</span></span><span className="wordmark-copy">MUSA MACHEKE<small>FULL-STACK DEVELOPER</small></span></a><p>BUILT WITH INTENTION · JOHANNESBURG, SOUTH AFRICA</p><a href="#top">BACK TO TOP ↑</a></div></footer>
-    {activeDemo!==null&&<ProjectDemo project={activeDemo} onClose={()=>setActiveDemo(null)}/>}
   </>;
 }
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
-
 

@@ -16,7 +16,7 @@ export const cases = [
     challenge: 'The data model had grown organically; some records lacked a direct tenant key. The API and database both needed to agree on tenant context, and background workers had to obey the same boundary. The migration needed to be safe for a live system with millions of rows.',
     technologies: ['PostgreSQL', 'RLS', 'SQL migrations', 'TypeScript', 'Hono', 'Zod', 'Vitest', 'Docker', 'Azure Container Apps'],
     outcome: 'Tenant isolation was enforced at both application and database layers. Cross-tenant tests became part of CI, the platform passed a client security review that had previously raised concerns, and the rollout completed with zero downtime and zero data incidents.',
-    source: 'project-1-multi-tenant-banking-platform'
+    referenceName: 'tenant-saas', referenceOwner: 'EimantasSubacius', referenceUrl: 'https://github.com/EimantasSubacius/tenant-saas', liveUrl: 'https://tenant-saas.vercel.app'
   },
   {
     n: '02', title: 'Enterprise LLM gateway', client: 'Finserv Technologies Pvt Ltd',
@@ -33,7 +33,7 @@ export const cases = [
     challenge: 'Providers return different response shapes and may stream output. The system had to count tokens accurately, keep fallback within latency objectives, and resist abusive traffic without blocking legitimate business use.',
     technologies: ['Python', 'TypeScript', 'OpenTelemetry', 'Transactional outbox', 'Idempotent messaging', 'PostgreSQL', 'Azure Container Apps', 'Kubernetes', 'Terraform'],
     outcome: 'Informed routing reduced cost per token by 32%. Central quotas eliminated surprise overages, and the gateway became the single entry point for model traffic and the foundation for subsequent AI-agent work.',
-    source: 'project-2-enterprise-llm-gateway'
+    referenceName: 'AI Gateway', referenceOwner: 'Portkey AI', referenceUrl: 'https://github.com/Portkey-AI/gateway'
   },
   {
     n: '03', title: 'AI agents & MCP servers', client: 'Finserv Technologies Pvt Ltd',
@@ -50,7 +50,7 @@ export const cases = [
     challenge: 'Approval needed to be quick enough for routine engineering work yet strict enough to block unsafe actions. Agents must not be tricked into choosing a tool they should not call, and the audit trail must remain complete without retaining secrets.',
     technologies: ['Python', 'MCP', 'LangGraph', 'Policy-as-code', 'PostgreSQL', 'OpenTelemetry', 'Azure Key Vault', 'Entra ID'],
     outcome: 'The self-service tools reduced manual platform operations by approximately 25 hours per week across the team. The audit trail satisfied internal security review, and prompt-injection tests became part of the agent release checklist.',
-    source: 'project-3-ai-agents-and-mcp-servers'
+    referenceName: 'HumanLayer', referenceOwner: 'HumanLayer', referenceUrl: 'https://github.com/humanlayer/humanlayer'
   },
   {
     n: '04', title: 'ERP rewrite: inventory & order processing', client: 'ERP Solutions',
@@ -67,7 +67,7 @@ export const cases = [
     challenge: 'Years of business rules had accumulated in legacy code and support practices. The rewrite had to preserve behaviour exactly, keep new API contracts clean, and still ship useful features while the team learned and adopted the new stack.',
     technologies: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'REST APIs', 'JUnit', 'Jest', 'React Testing Library', 'Docker', 'Azure DevOps', 'GitHub Actions', 'GitFlow'],
     outcome: 'Delivered 60+ production features as part of the rewrite team. Legacy support tickets fell by roughly 55% during the migration, and the comparison-test approach became a template for other teams on the rewrite.',
-    source: 'project-4-erp-rewrite'
+    referenceName: 'ERPNext', referenceOwner: 'Frappe', referenceUrl: 'https://github.com/frappe/erpnext'
   },
   {
     n: '05', title: 'Banking applications & Azure integration', client: 'SBV Services · Banking client',
@@ -84,7 +84,7 @@ export const cases = [
     challenge: 'The environment combined strict banking security and audit requirements with legacy WCF services, modern APIs and dependencies spanning application through infrastructure. Deliveries had to meet project timelines without compromising quality.',
     technologies: ['C#', 'VB.NET', '.NET Core', 'ASP.NET Core', 'Web Forms', 'React', 'Angular', 'WCF', 'Entity Framework Core', 'LINQ', 'SQL Server', 'Azure Functions', 'App Service', 'Container Apps', 'Azure AD managed identities', 'Key Vault', 'ARM', 'Terraform', 'Bicep', 'Azure DevOps', 'Docker', 'OAuth', 'JWT', 'IdentityServer', 'xUnit', 'NUnit'],
     outcome: 'Delivered and supported business-critical banking applications with high availability. This role built the cloud, security and disciplined-delivery foundations carried into later platform work.',
-    source: 'project-5-banking-application-delivery'
+    referenceName: 'Open Bank Project API', referenceOwner: 'Open Bank Project', referenceUrl: 'https://github.com/OpenBankProject/OBP-API'
   }
 ];
 
@@ -171,5 +171,4 @@ export const certifications = [
 ];
 
 export const languages = ['English', 'isiZulu', 'isiXhosa', 'Afrikaans', 'Sepedi', 'Setswana', 'Sesotho', 'Xitsonga', 'siSwati', 'Tshivenda', 'isiNdebele'];
-
 
