@@ -1,13 +1,6 @@
 export const GH = 'https://github.com/MusaMacheke';
 export const portfolioUrl = 'https://musamacheke.github.io/Musa_Macheke_Portfolio/';
 
-export const repositories = [
-  { name: 'ZenGo_Wallet', type: 'MOBILE · FINTECH', desc: 'A secure, full-stack multicurrency wallet for storing, sending and receiving crypto.', tech: ['TypeScript', 'Wallet', 'Fintech'], url: GH + '/ZenGo_Wallet' },
-  { name: 'Tech_Mahindra_ecommerce', type: 'MOBILE · E-COMMERCE', desc: 'An e-commerce application with dedicated customer and administrator experiences.', tech: ['Dart', 'Commerce', 'Admin'], url: GH + '/Tech_Mahindra_ecommerce' },
-  { name: 'FX', type: 'MOBILE · FINANCIAL LITERACY', desc: 'A family-focused app helping children learn to earn, save and work toward goals.', tech: ['Dart', 'Learning', 'Finance'], url: GH + '/FX' },
-  { name: 'HBROS-landlord-app', type: 'WEB · PROPERTY TECH', desc: 'Meter management for property owners: track usage, allocate costs and streamline operations.', tech: ['TypeScript', 'Utilities', 'SaaS'], url: GH + '/HBROS-landlord-app' },
-];
-
 export const cases = [
   {
     n: '01', title: 'Multi-tenant banking platform', client: 'Finserv Technologies Pvt Ltd',
