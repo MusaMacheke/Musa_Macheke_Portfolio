@@ -82,7 +82,7 @@ function App() {
             <section><h4><i>04</i> RESULT</h4><p>{item.outcome}</p></section>
             <section className="case-tech"><h4><i>05</i> TECHNOLOGIES & METHODS</h4><div className="chip-cloud">{item.technologies.map((tech)=><span key={tech}>{tech}</span>)}</div></section>
           </div>
-          <div className="case-actions"><a className="reference-link" href={item.referenceUrl} target="_blank" rel="noreferrer">View code <span aria-hidden="true">↗</span></a>{item.liveUrl&&<a className="reference-live-link" href={item.liveUrl} target="_blank" rel="noreferrer">Live site <span aria-hidden="true">↗</span></a>}<span className="reference-owner">{item.referenceName} · maintained by {item.referenceOwner}</span></div>
+          <div className="case-actions"><a className="reference-link" href={item.referenceUrl} target="_blank" rel="noreferrer">view code <span aria-hidden="true">↗</span></a>{item.liveUrl&&<a className="reference-live-link" href={item.liveUrl} target="_blank" rel="noreferrer">Live site <span aria-hidden="true">↗</span></a>}<span className="reference-owner">{item.referenceName} · maintained by {item.referenceOwner}</span></div>
         </article>)}</div>
       </section>
 
